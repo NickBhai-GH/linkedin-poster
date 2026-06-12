@@ -1,0 +1,29 @@
+  <footer style="margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--border);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;
+    font-size:0.66rem;letter-spacing:0.06em;color:var(--grey);">
+    <span>LINKEDIN POSTER</span>
+    <span>self-hosted</span>
+  </footer>
+</main>
+
+<script>
+  // PWA service worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('<%= base %>/sw.js', { scope: '<%= base %>/' }).catch(function(){});
+  }
+  // Install prompt
+  var deferred;
+  var installBtn = document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e;
+    if (installBtn) installBtn.style.display = 'inline-flex';
+  });
+  if (installBtn) installBtn.addEventListener('click', function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.finally(function(){ deferred = null; installBtn.style.display = 'none'; });
+  });
+  window.addEventListener('appinstalled', function(){ if (installBtn) installBtn.style.display = 'none'; });
+</script>
+</body>
+</html>

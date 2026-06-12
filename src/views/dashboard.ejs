@@ -1,0 +1,101 @@
+<%- include('partials/head') %>
+
+  <% if (!hasPassword) { %>
+    <div class="banner info">🔐 You're on a temporary password. <a href="<%= base %>/settings">Set your own password →</a></div>
+  <% } %>
+  <% if (needsTz) { %>
+    <div class="banner info">🕒 Set your timezone so scheduled posts go out at the right local time. <a href="<%= base %>/settings">Set timezone →</a></div>
+  <% } %>
+
+  <% if (!conn.connected) { %>
+  <!-- Welcome / onboarding -->
+  <div class="card">
+    <span class="section-label">Get started</span>
+    <h1 class="hero-title">Post to LinkedIn, the easy way.</h1>
+    <p class="muted" style="margin-bottom:1.4rem;max-width:60ch;">
+      Write a caption, add your creative, and schedule it — or post right away. Connect your
+      LinkedIn once to begin.
+    </p>
+    <div class="steps" style="margin-bottom:1.4rem;">
+      <div class="step"><div class="step-num">1</div><div>
+        <h3>Connect your LinkedIn</h3>
+        <p>Click below while signed into <strong>your own</strong> LinkedIn. Posts publish to that account.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div>
+        <h3>Compose</h3>
+        <p>Caption plus an image, multi-image, PDF carousel, or video.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div>
+        <h3>Schedule or post now</h3>
+        <p>Pick a time and it posts automatically — or hit Post now for instant. Set a repeat to drip it out.</p></div></div>
+    </div>
+    <div class="row">
+      <a class="btn-accent" href="<%= base %>/auth/login">Connect LinkedIn</a>
+      <a class="btn-outline" href="<%= base %>/tutorial">Full tutorial</a>
+    </div>
+  </div>
+  <% } else { %>
+  <!-- Connection status -->
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <span class="section-label">LinkedIn</span>
+        <% if (!conn.accessExpired) { %>
+          <span class="pill posted">connected</span>
+          <strong style="margin-left:0.4rem;"><%= conn.memberName || '' %></strong>
+          <div class="muted" style="font-size:0.78rem;margin-top:0.4rem">Reconnect needed by <%= fmt(conn.accessExpiresAt) %>.</div>
+        <% } else { %>
+          <span class="pill failed">reconnect needed</span>
+          <div class="muted" style="font-size:0.78rem;margin-top:0.4rem">Your LinkedIn access expired — reconnect to resume posting.</div>
+        <% } %>
+      </div>
+      <div class="row">
+        <a class="btn-outline btn-sm" href="<%= base %>/auth/login">Reconnect</a>
+        <form method="post" action="<%= base %>/auth/disconnect" onsubmit="return confirm('Disconnect LinkedIn?')">
+          <button class="btn-outline btn-sm" type="submit">Disconnect</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <% } %>
+
+  <!-- Queue -->
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:0.8rem">
+      <h2 style="margin:0">Queue</h2>
+      <a class="btn-accent btn-sm" href="<%= base %>/compose">+ New post</a>
+    </div>
+    <% if (!posts.length) { %>
+      <p class="muted">Nothing yet. <a href="<%= base %>/compose">Compose your first post.</a></p>
+    <% } else { %>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>#</th><th>Status</th><th>Type</th><th>Caption</th><th>When</th><th></th></tr></thead>
+      <tbody>
+      <% posts.forEach(function(p){ %>
+        <tr>
+          <td><%= p.id %></td>
+          <td><span class="pill <%= p.status %>"><%= p.status %></span>
+            <% if (p.error) { %><div class="muted" style="font-size:0.68rem;max-width:160px;margin-top:0.3rem"><%= p.error === 'NEEDS_RECONNECT' ? 'reconnect LinkedIn' : p.error %></div><% } %>
+          </td>
+          <td><%= p.media_type %><% if (p.recurrence) { %><div class="muted" style="font-size:0.68rem">↻ <%= p.recurrence %></div><% } %></td>
+          <td class="cap"><%= p.caption || '—' %></td>
+          <td class="muted" style="font-size:0.82rem"><%= p.status === 'posted' ? fmt(p.posted_at) : fmt(p.scheduled_at) %></td>
+          <td>
+            <div class="row">
+              <% if (['draft','queued'].includes(p.status)) { %>
+                <form method="post" action="<%= base %>/posts/<%= p.id %>/post-now" onsubmit="return confirm('Post to LinkedIn now?')"><button class="btn-outline btn-sm">Post now</button></form>
+              <% } %>
+              <% if (p.status === 'failed') { %>
+                <form method="post" action="<%= base %>/posts/<%= p.id %>/retry"><button class="btn-outline btn-sm">Retry</button></form>
+              <% } %>
+              <form method="post" action="<%= base %>/posts/<%= p.id %>/delete" onsubmit="return confirm('Delete from queue?')"><button class="btn-danger btn-sm">Delete</button></form>
+            </div>
+          </td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+    </div>
+    <% } %>
+  </div>
+
+<%- include('partials/foot') %>

@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+  <div class="card" style="max-width:380px;margin:6vh auto;">
+    <span class="section-label">Sign in</span>
+    <h1 class="hero-title" style="font-size:1.6rem;">Welcome back.</h1>
+    <p class="muted" style="margin-bottom:1rem;font-size:0.9rem;">Enter your password to manage your LinkedIn posts.</p>
+    <% if (error) { %><div class="banner err"><%= error %></div><% } %>
+    <form method="post" action="<%= base %>/login">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autofocus>
+      <div style="margin-top:1.2rem"><button class="btn-accent" type="submit">Sign in →</button></div>
+    </form>
+  </div>
+<%- include('partials/foot') %>

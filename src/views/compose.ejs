@@ -1,0 +1,49 @@
+<%- include('partials/head') %>
+
+  <div class="card">
+    <span class="section-label">New post</span>
+    <h1 class="hero-title" style="font-size:1.6rem;">Compose</h1>
+    <% if (!conn.connected) { %>
+      <div class="banner err">LinkedIn isn't connected yet. <a href="<%= base %>/auth/login">Connect it</a> before posting (you can still draft).</div>
+    <% } %>
+    <% if (error) { %><div class="banner err"><%= error %></div><% } %>
+
+    <form method="post" action="<%= base %>/compose" enctype="multipart/form-data">
+      <label for="caption">Caption</label>
+      <textarea id="caption" name="caption" placeholder="What do you want to say?"></textarea>
+
+      <label for="media">Creative(s)</label>
+      <input type="file" id="media" name="media" multiple
+             accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.mp4,.mov,.m4v,.webm">
+      <div class="muted" style="font-size:0.8rem;margin-top:0.4rem">
+        One media type per post. Multiple images = a multi-image post. A PDF = a swipeable carousel.
+        One video = a video post. Leave empty for text only.
+      </div>
+
+      <div class="row" style="gap:1.5rem;align-items:flex-start">
+        <div style="flex:1;min-width:220px">
+          <label for="scheduled_at">Schedule for (optional)</label>
+          <input type="datetime-local" id="scheduled_at" name="scheduled_at">
+          <div class="muted" style="font-size:0.8rem">Blank = post now. Times are in <strong><%= tz %></strong> (<a href="<%= base %>/settings">change</a>).</div>
+        </div>
+        <div style="flex:1;min-width:220px">
+          <label for="recurrence">Repeat (optional)</label>
+          <select id="recurrence" name="recurrence">
+            <option value="">No repeat</option>
+            <option value="daily">Daily</option>
+            <option value="weekly:mon,wed,fri">Weekly (Mon/Wed/Fri)</option>
+            <option value="weekly:mon">Weekly (Mon)</option>
+            <option value="every:60">Every hour</option>
+          </select>
+          <div class="muted" style="font-size:0.8rem">Reposts the same creative on a cadence.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.4rem" class="row">
+        <button class="btn-accent" type="submit">Add to queue →</button>
+        <a class="btn-outline" href="<%= base %>/">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+<%- include('partials/foot') %>

@@ -1,0 +1,42 @@
+<%- include('partials/head') %>
+
+  <div class="card">
+    <span class="section-label">How it works</span>
+    <h1 class="hero-title">Tutorial</h1>
+    <p class="muted" style="max-width:62ch;margin-bottom:0.4rem;">A two-minute guide to posting on LinkedIn with this app.</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-bottom:1rem">The basics</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div>
+        <h3>Connect your LinkedIn (one time)</h3>
+        <p>On the Queue page, click <strong>Connect LinkedIn</strong> while signed into <strong>your own</strong>
+        LinkedIn in this browser, then approve. Posts publish to whichever account you approve with.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div>
+        <h3>Compose a post</h3>
+        <p>Go to <strong>Compose</strong>, write your caption, and add a creative: one image, several images
+        for a multi-image post, a <strong>PDF</strong> for a swipeable carousel, a <strong>video</strong>,
+        or nothing for text only.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div>
+        <h3>Schedule it, or post now</h3>
+        <p>Leave the schedule blank and it posts immediately. Set a date and time and it posts itself then.
+        Add a repeat (daily / weekly / hourly) to drip the same creative out automatically.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-bottom:0.8rem">Good to know</h2>
+    <ul class="muted" style="padding-left:1.1rem;display:grid;gap:0.6rem;font-size:0.92rem;">
+      <li><strong style="color:var(--white)">Carousels must be a PDF.</strong> Export your slides to one PDF and upload it — LinkedIn renders it as a swipeable carousel.</li>
+      <li><strong style="color:var(--white)">Reconnect every ~2 months.</strong> When your LinkedIn access expires, the dashboard shows “reconnect needed”. Click Connect LinkedIn again — 10 seconds. Scheduled posts pause until you do.</li>
+      <li><strong style="color:var(--white)">Delete only clears the queue.</strong> To remove a post that already went live, delete it on LinkedIn itself.</li>
+      <li><strong style="color:var(--white)">Install it like an app.</strong> Use your browser's “Install / Add to Home Screen” (or the Install button up top) to keep it one tap away.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:flex-end"><a class="btn-accent btn-sm" href="<%= base %>/">Back to Queue</a></div>
+  </div>
+
+<%- include('partials/foot') %>

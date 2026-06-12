@@ -1,0 +1,47 @@
+<%- include('partials/head') %>
+
+  <div class="card" style="max-width:480px;">
+    <span class="section-label">Account</span>
+    <h1 class="hero-title" style="font-size:1.6rem;">Settings</h1>
+    <% if (error) { %><div class="banner err"><%= error %></div><% } %>
+    <% if (ok) { %><div class="banner info" style="color:var(--ok);border-color:rgba(155,232,107,0.4)"><%= ok %></div><% } %>
+  </div>
+
+  <div class="card" style="max-width:480px;">
+    <h2 style="margin-bottom:0.3rem;font-size:1.05rem;">Timezone</h2>
+    <p class="muted" style="font-size:0.88rem;margin-bottom:0.4rem;">
+      Schedules use this timezone, so the time you pick is the time it posts.
+      <% if (!currentTz) { %><strong style="color:var(--warn)"> Not set yet — please choose.</strong><% } %>
+    </p>
+    <form method="post" action="<%= base %>/settings/timezone">
+      <label for="timezone">Your timezone</label>
+      <select id="timezone" name="timezone">
+        <% timezones.forEach(function(z){ %>
+          <option value="<%= z %>" <%= z === (currentTz || 'UTC') ? 'selected' : '' %>><%= z %></option>
+        <% }) %>
+      </select>
+      <div style="margin-top:1rem"><button class="btn-accent" type="submit">Save timezone</button></div>
+    </form>
+  </div>
+
+  <div class="card" style="max-width:480px;">
+    <h2 style="margin-bottom:0.3rem;font-size:1.05rem;"><%= hasPassword ? 'Change password' : 'Set your password' %></h2>
+    <p class="muted" style="font-size:0.88rem;margin-bottom:0.4rem;">
+      <% if (hasPassword) { %>Update the password you use to sign in.
+      <% } else { %>You're using a temporary password. Set your own to take it over.<% } %>
+    </p>
+    <form method="post" action="<%= base %>/settings/password">
+      <label for="current">Current password</label>
+      <input type="password" id="current" name="current" autocomplete="current-password">
+      <label for="next">New password</label>
+      <input type="password" id="next" name="next" autocomplete="new-password">
+      <label for="confirm">Confirm new password</label>
+      <input type="password" id="confirm" name="confirm" autocomplete="new-password">
+      <div style="margin-top:1rem" class="row">
+        <button class="btn-accent" type="submit">Save password</button>
+        <a class="btn-outline" href="<%= base %>/">Back</a>
+      </div>
+    </form>
+  </div>
+
+<%- include('partials/foot') %>

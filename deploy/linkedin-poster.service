@@ -1,0 +1,21 @@
+# systemd --user unit. Install to ~/.config/systemd/user/linkedin-poster.service
+# Then:  systemctl --user daemon-reload && systemctl --user enable --now linkedin-poster
+# (linger is already enabled on this VPS so --user services survive logout / reboot.)
+[Unit]
+Description=LinkedIn auto-poster
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/apps/linkedin-poster
+EnvironmentFile=%h/apps/linkedin-poster/.env
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=5
+# Keep logs in the journal: journalctl --user -u linkedin-poster -f
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

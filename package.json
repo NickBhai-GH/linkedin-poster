@@ -1,0 +1,22 @@
+{
+  "name": "linkedin-poster",
+  "version": "1.0.0",
+  "description": "Self-hosted LinkedIn auto-poster (scheduled + approval + recurring + one-click) via the official Posts API",
+  "type": "commonjs",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "multer": "^2.1.1",
+    "node-cron": "^4.2.1"
+  }
+}
